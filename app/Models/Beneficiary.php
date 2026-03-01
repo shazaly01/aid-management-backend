@@ -10,8 +10,14 @@ class Beneficiary extends Model
 
     protected $fillable = [
         'name', 'national_id', 'birth_date', 'gender', 'nationality',
-        'marital_status', 'family_members_count', 'residence', 'phone',
+        'marital_status', 'family_members_count', 'area_id', 'phone',
     ];
+
+
+    public function area()
+    {
+        return $this->belongsTo(Area::class);
+    }
 
     // علاقة: المستفيد لديه العديد من طلبات المساعدة العينية
     public function inKindAssistances()

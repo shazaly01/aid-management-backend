@@ -18,7 +18,11 @@ class BeneficiaryResource extends JsonResource
             'nationality' => $this->nationality,
             'marital_status' => $this->marital_status,
             'family_members_count' => $this->family_members_count,
-            'residence' => $this->residence,
+            'area' => [
+                'id' => $this->area_id,
+                'name' => $this->area?->name ?? 'غير محدد', // عرض الاسم أو "غير محدد"
+                'full_path' => $this->area?->full_path ?? 'غير محدد', // الآن سيظهر المسار الكامل هنا
+            ],
             'phone' => $this->phone,
             'created_at' => $this->created_at?->format('Y-m-d H:i:s'),
         ];

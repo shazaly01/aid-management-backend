@@ -24,6 +24,10 @@ class PermissionSeeder extends Seeder
             'user.view', 'user.create', 'user.update', 'user.delete',
             'role.view', 'role.create', 'role.update', 'role.delete',
 
+            'area.view', 'area.create', 'area.update', 'area.delete',
+
+            'message.view', 'message.create', 'message.delete',
+
             // المستفيدون (صلاحيات كاملة)
             'beneficiary.view', 'beneficiary.create', 'beneficiary.update', 'beneficiary.delete',
 
@@ -62,9 +66,11 @@ class PermissionSeeder extends Seeder
         // نحدد له فقط ما يحتاجه لإدخال البيانات، ونحرمه من الخزائن والتقارير المالية
         $dataEntryRole->givePermissionTo([
             'dashboard.view',
+            'area.view',
             'beneficiary.view', 'beneficiary.create', 'beneficiary.update',
             'in_kind_assistance.view', 'in_kind_assistance.create',
             'financial_assistance.view', 'financial_assistance.create',
+            'message.view', 'message.create',
         ]);
 
         // د. دور Auditor (المراجع) - يرى كل شيء ولا يغير شيئاً

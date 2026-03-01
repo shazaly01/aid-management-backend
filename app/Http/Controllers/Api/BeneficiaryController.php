@@ -8,6 +8,8 @@ use App\Http\Requests\Beneficiary\StoreBeneficiaryRequest;
 use App\Http\Requests\Beneficiary\UpdateBeneficiaryRequest;
 use App\Http\Resources\Api\BeneficiaryResource;
 use Illuminate\Http\JsonResponse;
+use App\Http\Resources\Api\FinancialAssistanceResource;
+use App\Http\Resources\Api\InKindAssistanceResource;
 
 class BeneficiaryController extends Controller
 {
@@ -66,6 +68,33 @@ public function __construct()
         return response()->json([
             'status' => true,
             'message' => 'تم حذف المستفيد بنجاح'
+        ]);
+    }
+
+
+
+    /**
+     * جلب جميع المساعدات (المالية والعينية) لمستفيد محدد
+     */
+    public function getAssistances(Beneficiary $beneficiary): JsonResponse
+    {
+        // التحقق من الصلاحيات (نفس صلاحية العرض)
+        $this->authorize('view', $beneficiary);
+
+        // تحميل العلاقات المطلوبة فقط بكفاءة (Eager Loading)
+        $beneficiary->load([
+            'financialAssistances',
+            'inKindAssistances.items'
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'data' => [
+                // يمكننا إرسال بيانات المستفيد الأساسية أيضاً إذا احتجتها في ترويسة النافذة المنبثقة
+                'beneficiary' => new BeneficiaryResource($beneficiary),
+                'financial_assistances' => FinancialAssistanceResource::collection($beneficiary->financialAssistances),
+                'in_kind_assistances' => InKindAssistanceResource::collection($beneficiary->inKindAssistances),
+            ]
         ]);
     }
 }

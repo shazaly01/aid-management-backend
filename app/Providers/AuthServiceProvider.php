@@ -19,7 +19,12 @@ use App\Policies\InKindAssistancePolicy;
 use App\Policies\FinancialAssistancePolicy;
 use App\Policies\TreasuryPolicy;
 use App\Policies\TreasuryTransactionPolicy;
-
+// أضف هذا في قسم النماذج (Models)
+use App\Models\Area;
+// أضف هذا في قسم السياسات (Policies)
+use App\Policies\AreaPolicy;
+use App\Models\Message;
+use App\Policies\MessagePolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -36,11 +41,14 @@ class AuthServiceProvider extends ServiceProvider
         Role::class => RolePolicy::class,
 
         // نظام المساعدات والخزينة الجديد
+        Area::class        => AreaPolicy::class,
+        Message::class             => MessagePolicy::class,
         Beneficiary::class         => BeneficiaryPolicy::class,
         InKindAssistance::class     => InKindAssistancePolicy::class,
         FinancialAssistance::class  => FinancialAssistancePolicy::class,
         Treasury::class             => TreasuryPolicy::class,
         TreasuryTransaction::class  => TreasuryTransactionPolicy::class,
+        Message::class             => MessagePolicy::class,
     ];
 
     /**

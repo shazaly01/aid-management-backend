@@ -18,7 +18,7 @@ class StoreBeneficiaryRequest extends FormRequest
             'nationality' => 'nullable|string',
             'marital_status' => 'nullable|string',
             'family_members_count' => 'required|integer|min:1',
-            'residence' => 'nullable|string',
+            'area_id' => 'nullable|exists:areas,id',
             'phone' => 'nullable|string',
         ];
     }

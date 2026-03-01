@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // --- إعدادات مزود خدمة رسائل (SMS) ---
+    'rasael' => [
+        'username'  => env('RASAEL_USERNAME'),
+        'password'  => env('RASAEL_PASSWORD'),
+        'sender_id' => env('RASAEL_SENDER_ID'),
+    ],
+
 ];
